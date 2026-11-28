@@ -1,0 +1,68 @@
+{
+  "name": "mcp-package-audit",
+  "version": "1.1.0",
+  "sideEffects": false,
+  "description": "Audit MCP packages and Cursor/Claude agent configs for risky postinstall scripts, missing provenance, and supply-chain red flags",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "mcp-package-audit": "./dist/cli.js",
+    "audit-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-audit",
+    "mcp-security",
+    "mcp-package-audit",
+    "supply-chain",
+    "postinstall",
+    "preinstall",
+    "cursor",
+    "claude",
+    "claude-desktop",
+    "npm-security",
+    "package-audit",
+    "security-scanner",
+    "agent-config",
+    "malware",
+    "provenance"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test dist/rules.test.js dist/report.test.js dist/integrity.test.js dist/tarball.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mr-Imran/mcp-package-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mr-Imran/mcp-package-audit/issues"
+  },
+  "homepage": "https://github.com/mr-Imran/mcp-package-audit#readme",
+  "author": "mr-Imran",
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0"
+  }
+}
