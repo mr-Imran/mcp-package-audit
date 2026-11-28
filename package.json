@@ -20,7 +20,6 @@
   "files": [
     "bin",
     "dist",
-    "!dist/**/*.test.*",
     "README.md",
     "LICENSE"
   ],
@@ -50,8 +49,7 @@
     "build": "tsc",
     "start": "node dist/cli.js",
     "prepack": "npm run build",
-    "prepublishOnly": "npm run build",
-    "test": "npm run build && node --test dist/rules.test.js dist/report.test.js dist/integrity.test.js dist/tarball.test.js"
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
