@@ -14,10 +14,11 @@
     }
   },
   "bin": {
-    "mcp-package-audit": "./dist/cli.js",
-    "audit-mcp": "./dist/cli.js"
+    "mcp-package-audit": "bin/mcp-package-audit.js",
+    "audit-mcp": "bin/mcp-package-audit.js"
   },
   "files": [
+    "bin",
     "dist",
     "!dist/**/*.test.*",
     "README.md",
